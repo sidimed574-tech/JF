@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جعفر جاك LOGISTICS - تسجيل طلب جديد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary-color: #d35400; /* اللون البرتقالي الأساسي للشركة */
+            --primary-dark: #b33925; 
+            --accent-color: #2c3e50; 
+            --bg-color: #f4f6f9; 
+            --text-color: #333; 
+            --border-radius: 12px; 
+            --transition: all 0.3s ease; 
+        }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg-color); margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: var(--text-color); }
+        .form-container { background-color: #ffffff; border-radius: var(--border-radius); box-shadow: 0 10px 30px rgba(0,0,0,0.06); padding: 40px; width: 100%; max-width: 500px; box-sizing: border-box; border-top: 5px solid var(--primary-color); }
+        
+        /* تصميم اللوجو العصري الجديد */
+        .header { text-align: center; margin-bottom: 30px; }
+        .logo-container { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+        .logo-icon { background: linear-gradient(135deg, var(--primary-color), #e67e22); color: white; width: 50px; height: 50px; border-radius: 50px; display: flex; justify-content: center; align-items: center; font-size: 26px; font-weight: 700; box-shadow: 0 4px 10px rgba(211, 84, 0, 0.3); }
+        .logo-text { font-size: 24px; font-weight: 700; color: var(--accent-color); letter-spacing: -0.5px; }
+        .logo-text span { color: var(--primary-color); }
+        
+        .header h2 { margin: 0 0 8px 0; font-size: 22px; font-weight: 600; color: #444; }
+        .header p { color: #777; margin: 0; font-size: 14px; }
+        
+        .form-section-title { font-size: 16px; font-weight: 700; color: var(--primary-color); margin-top: 25px; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid #eee; }
+        .form-group { margin-bottom: 25px; }
+        label { display: flex; align-items: center; margin-bottom: 10px; font-weight: 600; color: #555; font-size: 15px; }
+        label i { margin-left: 8px; font-size: 1.1em; color: var(--primary-color); }
+        
+        input[type="text"], input[type="tel"], select, textarea { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: var(--border-radius); box-sizing: border-box; font-size: 16px; background-color: #fafafa; font-family: 'Cairo', sans-serif; transition: var(--transition); }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-color); background-color: #fff; box-shadow: 0 0 0 4px rgba(211, 84, 0, 0.1); }
+        
+        .dynamic-fields { display: none; background: linear-gradient(145deg, #f9f9f9, #ffffff); padding: 25px; border-radius: var(--border-radius); margin-top: 20px; margin-bottom: 30px; border-right: 5px solid var(--primary-color); }
+        .receiver-fields-box { border-right-color: var(--accent-color); }
+        
+        button { width: 100%; background-color: var(--primary-color); color: white; border: none; padding: 16px; font-size: 18px; font-weight: 700; border-radius: var(--border-radius); cursor: pointer; transition: var(--transition); box-shadow: 0 5px 15px rgba(211, 84, 0, 0.2); }
+        button:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header">
+        <div class="logo-container">
+            <div class="logo-icon">ج</div>
+            <div class="logo-text">شركة <span>جعفر جاك</span> LOGISTICS 🏍️</div>
+        </div>
+        <h2>ثقتكم أمانتنا</h2>
+        <p>يرجى ملء تفاصيل طلبك بدقة لتسهيل التوصيل السريع</p>
+    </div>
+
+    <form id="orderForm">
+        <div class="form-section-title">بيانات الطلب الأساسية</div>
+        <div class="form-group">
+            <label for="customerPhone"><i>📱</i> رقم هاتف الزبون (المرسل):</label>
+            <input type="tel" id="customerPhone" required placeholder="مثال: 44112233">
+        </div>
+        <div class="form-group">
+            <label for="customerLocation"><i>📍</i> موقع الزبون بالتفصيل (المرسل):</label>
+            <input type="text" id="customerLocation" required placeholder="المنطقة، الشارع، أو علامة مميزة">
+        </div>
+        <div class="form-group">
+            <label for="orderType"><i>📦</i> نوع الطلب:</label>
+            <select id="orderType" onchange="handleOrderTypeChange()" required>
+                <option value="مطعم">مطعم 🍔</option>
+                <option value="صيدلية">صيدلية 💊</option>
+                <option value="رسالة">رسالة / طرد (أمانة) 📦</option>
+            </select>
+        </div>
+
+        <div id="shopFields" class="dynamic-fields">
+            <div class="form-section-title">تفاصيل المتجر المشتري منه</div>
+            <div class="form-group">
+                <label for="shopName"><i>🏪</i> اسم المحل / الصيدلية / المطعم:</label>
+                <input type="text" id="shopName" placeholder="اكتب اسم المحل التجاري المراد الشراء منه">
+            </div>
+        </div>
+
+        <div id="receiverFields" class="dynamic-fields receiver-fields-box">
+            <div class="form-section-title" style="color: var(--accent-color);">حقول المستلم (للرسائل والطرود)</div>
+            <div class="form-group">
+                <label for="receiverPhone"><i style="color: var(--accent-color);">📱</i> رقم هاتف المستلم:</label>
+                <input type="tel" id="receiverPhone" placeholder="رقم الشخص المستلم للرسالة">
+            </div>
+            <div class="form-group">
+                <label for="receiverLocation"><i style="color: var(--accent-color);">📍</i> موقع المستلم بالتفصيل (المرسل إليه):</label>
+                <input type="text" id="receiverLocation" placeholder="عنوان المستلم بالتفصيل">
+            </div>
+        </div>
+
+        <div class="form-section-title">بيانات الطلب الإضافية</div>
+        <div class="form-group">
+            <label for="orderDetails"><i>📝</i> تفاصيل الطلب والأغراض:</label>
+            <textarea id="orderDetails" rows="5" required placeholder="اكتب هنا الأغراض المطلوبة بدقة..."></textarea>
+        </div>
+        <button type="submit">إرسال الطلب الآن ✨</button>
+    </form>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyDJH3B2S01djcIj259OR01TgbdYHmH9j-s",
+        authDomain: "javae-jack.firebaseapp.com",
+        databaseURL: "https://javae-jack-default-rtdb.firebaseio.com",
+        projectId: "javae-jack",
+        storageBucket: "javae-jack.appspot.com",
+        messagingSenderId: "281056816559",
+        appId: "1:281056816559:web:788b8487d97848bab4d35a",
+        measurementId: "G-PFM44F7KDE"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    function handleOrderTypeChange() {
+        const orderType = document.getElementById('orderType').value;
+        const shopFields = document.getElementById('shopFields');
+        const receiverFields = document.getElementById('receiverFields');
+        const shopNameInput = document.getElementById('shopName');
+        const receiverPhone = document.getElementById('receiverPhone');
+        const receiverLocation = document.getElementById('receiverLocation');
+
+        if (orderType === 'رسالة') {
+            shopFields.style.display = 'none';
+            shopNameInput.required = false;
+            shopNameInput.value = '';
+
+            receiverFields.style.display = 'block';
+            receiverPhone.required = true;
+            receiverLocation.required = true;
+        } else {
+            shopFields.style.display = 'block';
+            shopNameInput.required = true;
+
+            receiverFields.style.display = 'none';
+            receiverPhone.required = false;
+            receiverLocation.required = false;
+            receiverPhone.value = '';
+            receiverLocation.value = '';
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        handleOrderTypeChange();
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const orderData = {
+            customer_phone: document.getElementById('customerPhone').value,
+            customer_location: document.getElementById('customerLocation').value,
+            order_type: document.getElementById('orderType').value,
+            shop_name: document.getElementById('shopName').value.trim() || null,
+            order_details: document.getElementById('orderDetails').value,
+            receiver_phone: document.getElementById('receiverPhone').value || null,
+            receiver_location: document.getElementById('receiverLocation').value || null,
+            timestamp: Date.now(),
+            status: "نشط",
+            assigned_driver_id: "" 
+        };
+
+        db.collection("orders").add(orderData)
+        .then(() => {
+            alert('تم استلام طلبك بنجاح! شكراً لاختياركم جعفر جاك.');
+            document.getElementById('orderForm').reset();
+            handleOrderTypeChange();
+        })
+        .catch(error => {
+            console.error("Error writing document: ", error);
+            alert('حدث خطأ أثناء إرسال الطلب، يرجى المحاولة مرة أخرى.');
+        });
+    });
+</script>
+</body>
+</html>
